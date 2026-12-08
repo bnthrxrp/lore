@@ -49,10 +49,11 @@ Quase todo o resto é consequência dessas duas decisões.
   - trecho com 720p ou mais pode ocupar a tela cheia;
   - abaixo de 720p, entra numa janela nítida sobre a própria imagem borrada.
 - Trecho com fala vai em velocidade real, com contexto antes e depois. B-roll de trailer pode ir em câmera lenta.
+- Como juntar tudo, com registro de licença e crédito de cada peça, está em `references/acervo.md`. Fotos livres: `scripts/commons.py`. Trailers de canal oficial, com trava de `channel_id`: `scripts/oficiais.py`. Cortes de plano limpo, sem tarja, e stills: `scripts/cortes.py`.
 
 ### 3. Encenação presa à voz
 
-- Cada cena começa numa frase ou numa palavra da narração gravada, com tempos por palavra (Whisper com `word_timestamps`, por exemplo). Ela entra 0,3 s antes da palavra, e a primeira cena começa no quadro 0.
+- Cada cena começa numa frase ou numa palavra da narração gravada, com tempos por palavra (`scripts/voz_tempos.py`, Whisper com tempo por palavra, alinhado ao texto da voz). Ela entra 0,3 s antes da palavra, e a primeira cena começa no quadro 0.
 - A deixa é a palavra como está escrita no texto da voz. Se a narração tem "64", a deixa é `'64'`. Se tem "seis", a deixa é `'seis'`. Número por extenso: use a primeira palavra dele. O motor aceita o começo da palavra e avisa quando não acha.
 - Num motor desse tipo, a encenação fica escrita assim:
 
@@ -98,10 +99,10 @@ Fora disso, uma moldura fixa em todas as telas: código do episódio, capítulo 
 
 ### 6. Conferência antes de mostrar
 
-- Âncoras: toda palavra usada como deixa existe na voz.
+- Âncoras: toda palavra usada como deixa existe na voz (`scripts/voz_tempos.py voz.wav --usa voz.json --deixas cenas.js`).
 - Folha de contato com 1 quadro a cada 30 s. Olhe tudo antes de dizer que está pronto.
 - Para aprovação, mostre 4 telas 1920x1080 ou uma prévia em 540p da abertura. Quem aprova costuma ver no celular.
-- Final: `freezedetect` e `mpdecimate` do ffmpeg nas entradas e saídas dos trechos, e os primeiros 30 s conferidos quadro a quadro.
+- Final: `scripts/confere.py final.mp4 --abertura 30` roda `freezedetect`, `mpdecimate` e loudness (-15 LUFS, pico até -2 dBTP) e faz a folha geral e a da abertura, 2 quadros por segundo. Os primeiros 30 s são conferidos quadro a quadro.
 - Os 0 a 30 s são portão: o gancho é aprovado antes de pagar a voz.
 
 ## O que o Bond ensinou depois de ir ao ar

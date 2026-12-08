@@ -51,8 +51,14 @@ skills/dossier/
 │   ├── historia.md       anomalia, pergunta-mestra, mecanismo recorrente, corrente de blocos, registro de promessas
 │   ├── tela.md           moldes de cena, preenchimentos, véu, tipografia cinética, tom por bloco, câmera, quadro fixo
 │   ├── som.md            respiros com áudio original, cama musical, efeitos, mixagem e master
-│   └── motor.md          arquitetura de um motor em canvas em que cada quadro é função de t
+│   ├── motor.md          arquitetura de um motor em canvas em que cada quadro é função de t
+│   └── acervo.md         como o material real foi juntado: fotos livres, trailers oficiais, cortes limpos, procedência
 └── scripts/
+    ├── commons.py        fotos de licença livre do Wikimedia Commons, com licença, autor, sha1 e crédito de tela
+    ├── oficiais.py       trailers só de canal oficial do YouTube (lista de channel_id), com registro de origem
+    ├── cortes.py         planos limpos cortados no corte real, sem tarja preta, stills e folhas de contato
+    ├── voz_tempos.py     tempo de cada palavra da narração (Whisper), alinhado ao texto, e conferência das deixas
+    ├── confere.py        checagem final: folhas de contato, imagem parada, quadros repetidos, loudness
     └── cama.py           cama de suspense original (lá menor, 92 bpm), com ducking opcional sob a voz
 ```
 
@@ -64,6 +70,47 @@ cp -r lore/skills/dossier ~/.claude/skills/
 ```
 
 Depois é só pedir ao Claude Code um vídeo longo sobre uma franquia, ou dizer "isso está com cara de slide". A skill carrega sozinha. O nome interno dela continua `dossier`, então a pasta instalada tem esse nome.
+
+## De ponta a ponta
+
+Precisa de Python 3.10+, `ffmpeg`, `yt-dlp` e Node (o YouTube pede um desafio em JavaScript), e mais:
+
+```bash
+pip install numpy pillow scipy
+pip install mlx-whisper        # Mac com Apple Silicon
+pip install faster-whisper     # qualquer outra máquina (CPU ou CUDA)
+```
+
+O `tesseract` é opcional (lê texto no quadro com `cortes.py --ocr`). Todo script mostra o uso com `-h`.
+
+```bash
+S=skills/dossier/scripts
+export DOSSIER_CONTATO="https://url-do-seu-projeto"   # User-Agent honesto; o Commons responde 429 a cliente genérico
+
+# 1. Fotos livres: uma linha "chave,consulta" por foto
+python3 $S/commons.py alvos.csv --dir fontes/commons
+
+# 2. Trailers oficiais, recusados se o channel_id não estiver na lista
+python3 $S/oficiais.py lista.txt --canais canais.txt --confere   # confere canal e resolução antes
+python3 $S/oficiais.py lista.txt --canais canais.txt --dir fontes/oficiais
+
+# 3. Planos limpos e stills: "<nome> <arquivo> <t> <duração> [real] [maior] [still] ..."
+python3 $S/cortes.py cortes.txt --folha
+
+# 4. Tempos da narração: uma frase por linha em voz.txt
+python3 $S/voz_tempos.py voz.wav --texto voz.txt
+python3 $S/voz_tempos.py voz.wav --usa voz.json --deixas cenas.js
+
+# 5. Cama sob a voz
+python3 $S/cama.py --voz voz.wav --out cama_mix.wav
+
+# 6. Renderize no seu motor e confira antes de mostrar
+python3 $S/confere.py final.mp4 --abertura 30
+```
+
+Cada pasta de fonte guarda um `indice.json` com origem, licença, autor, sha1 e o crédito que vai na tela. O `confere.py` sai com erro se algo passou do ponto: trecho congelado, sequência de quadros repetidos, loudness fora de -15 LUFS ±1 ou pico real acima de -2 dBTP. O passo a passo do acervo está em [`references/acervo.md`](skills/dossier/references/acervo.md).
+
+O motor de render está descrito em `references/motor.md` (um canvas em que cada quadro é função de t, capturado quadro a quadro), mas não vem no repositório.
 
 ## Cama musical
 
@@ -96,6 +143,6 @@ Lore é a palavra que fã usa para o universo inteiro de uma franquia, contado e
 
 ## English summary
 
-**Lore. Long-form documentaries that play like cinema, not slides.** A Claude Code skill for narrated, faceless YouTube videos of 10+ minutes about film, TV and game franchises. It packs the method behind a 24-minute James Bond franchise documentary (211 scenes, 16 blocks, 49 official clips) into six stages: story, archive, voice-locked staging, screen, sound and final check. The story moves by questions (every block pays one and opens the next); the screen behaves like cinema (real footage, 2–3 moving layers, one tone per block). It includes `cama.py`, an original suspense music bed (A minor, 92 bpm) that can duck itself under a narration track.
+**Lore. Long-form documentaries that play like cinema, not slides.** A Claude Code skill for narrated, faceless YouTube videos of 10+ minutes about film, TV and game franchises. It packs the method behind a 24-minute James Bond franchise documentary (211 scenes, 16 blocks, 49 official clips) into six stages: story, archive, voice-locked staging, screen, sound and final check. The story moves by questions (every block pays one and opens the next); the screen behaves like cinema (real footage, 2–3 moving layers, one tone per block). It ships the archive method and end-to-end scripts: free-licensed photos from Wikimedia Commons with provenance (`commons.py`), trailers from official channels only, gated by a channel_id allowlist (`oficiais.py`), clean shots cut at real shot boundaries with letterbox removed (`cortes.py`), Whisper word timestamps aligned to the script (`voz_tempos.py`), a final check for frozen frames, repeated frames and loudness (`confere.py`), and `cama.py`, an original suspense music bed (A minor, 92 bpm) that can duck itself under a narration track. Requirements: Python 3.10+, ffmpeg, yt-dlp, Node, numpy, Pillow, scipy and mlx-whisper or faster-whisper.
 
 Install with `git clone https://github.com/bnthrxrp/lore.git` and `cp -r lore/skills/dossier ~/.claude/skills/`. The skill keeps its internal name `dossier`. It is written in Brazilian Portuguese. Bond is a case study only; no franchise footage, logos or music are included. MIT licensed.
