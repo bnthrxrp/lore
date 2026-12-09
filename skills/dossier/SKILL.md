@@ -1,60 +1,111 @@
 ---
 name: dossier
-description: Padrão para vídeo longo narrado (documentário de franquia de cinema, TV ou games) que prende pela história e parece cinema, não slide. Use sempre que for planejar, roteirizar, encenar, montar, mixar ou revisar um vídeo longo de 10 minutos ou mais para canal narrado ou faceless. Também quando o pedido for "não quero cara de slide", "tela muito parada", "fundo sem graça", "a história não prende", ou quando um rascunho parecer aula de apresentação. Não serve para Shorts.
+description: Método para vídeo longo narrado (documentário de franquia de cinema, TV ou games) que prende pela história e parece cinema, não slide. Use sempre que for escolher tema, definir tese, título e capa, pesquisar, roteirizar, revisar roteiro, encenar, montar, mixar ou ler o resultado de um vídeo longo de 10 minutos ou mais para canal narrado ou faceless. Também quando o pedido for "a história não prende", "o roteiro virou resumo da pesquisa", "que título ou capa usar", "revisa esse roteiro antes da voz", "não quero cara de slide", "tela muito parada", ou quando um rascunho parecer cronologia ou aula de apresentação. Não serve para Shorts.
 ---
 
 # Dossier
 
-Este padrão saiu de um documentário de franquia sobre James Bond: 24:24, 211 cenas, 16 blocos e 49 trechos oficiais. O vídeo agradou pela história e pelo acabamento. Esta skill descreve o que foi feito, para repetir em qualquer franquia.
+Este método saiu de um documentário de franquia sobre James Bond (24:24, 211 cenas, 16 blocos, 49 trechos oficiais) e de uma auditoria que o comparou com outros sete do mesmo canal para descobrir por que ele foi o que escalou.
 
-Dois motivos fazem o vídeo funcionar:
+O que a comparação mostrou, em ordem de peso:
 
-1. **A história anda por perguntas.** Uma anomalia abre o vídeo. Cada bloco paga uma pergunta e abre a próxima, e toda promessa do título, da capa e do gancho tem um bloco que a paga.
-2. **A tela é cinema, não slide.** A imagem real domina, sempre há 2 ou 3 camadas em movimento, o texto se resume a uma ideia por tela, e cada bloco tem um tom de cor próprio.
+1. **O pacote vem antes do roteiro.** O Bond escalou pelo clique do primeiro dia; a retenção dele é a quarta entre os oito. Quatro vídeos seguintes foram mostrados a milhares de pessoas e menos de 2% clicaram. Tema, título e capa são o primeiro gargalo.
+2. **O roteiro precisa de uma tese, e a tese precisa ser paga.** Os roteiros que prenderam dão ao espectador, antes de 1:00, uma frase para testar nos blocos seguintes, e voltam a ela no miolo com a fala de quem decidiu. Os que perderam gente eram a pesquisa em ordem cronológica.
+3. **A tela é cinema, não slide.** Imagem real, 2 ou 3 camadas em movimento, uma ideia por tela, um tom de cor por bloco.
 
-Quase todo o resto é consequência dessas duas decisões.
+Mais regra não melhorou roteiro nenhum. Por isso a parte de história cabe em um arquivo, a revisão é feita por um leitor que não conhece as regras do autor, e regra nova entra como hipótese (`references/leituras.md`).
 
-## Antes de começar
+## A ordem do trabalho
 
-- O roteiro parte de um método de vídeo longo: dossiê de fatos, hook, mapa de blocos e auditoria. Esta skill só acrescenta o que o Bond provou.
-- O material real (fotos, stills, trailers, trechos oficiais) vem de um acervo organizado por bloco, com crédito de cada peça.
-- Regras que valem para todo o vídeo:
-  - nada gerado por IA que pareça cena, personagem, capa ou logo;
-  - mapa sempre a partir de dados geográficos reais (GeoJSON);
-  - sem travessão, meia-risca nem reticências na fala e na tela;
-  - a fala não cita a Wikipedia; a fonte vai na tela e na descrição;
-  - citação em língua estrangeira vai traduzida;
-  - o tema musical da franquia só toca nos respiros, sem voz por cima.
+| # | Etapa | Sai dela | Quem aprova |
+|---|---|---|---|
+| 0 | Tema | Uma linha: a notícia, o dia, por que interessa a quem não é fã | Dono do canal |
+| 1 | Pesquisa | Tabela de fatos, lista de decisões, lista de anomalias | |
+| 2 | Tese e pacote | Uma página: tese, três provas, pergunta em dois tempos, três títulos, duas capas | **Dono do canal. Única aprovação humana de texto antes da voz** |
+| 3 | Mapa e escrita | O roteiro inteiro, de um autor, em uma passada | |
+| 4 | Checagem de fato | Veredito por frase, sem redação pronta | |
+| 5 | Portão narrativo | Aprovado, devolvido ou reprovado, com frases citadas | Leitor frio |
+| 6 | Portão de pacote | Dois títulos e duas capas para o teste | Leitor frio |
+| 7 | Voz | Uma leva. Depois disso o texto só muda por erro de fato | |
+| 8 a 12 | Acervo, encenação, tela, som, conferência | O vídeo | Dono do canal, na prévia |
+| 13 | Publicação | Teste A/B ligado e previsão escrita | |
+| 14 | Leituras | 24 h, 72 h, 7 d, 14 d | |
 
-## As seis etapas
+Acervo e peças de tela podem começar quando a etapa 5 aprova. A voz é o primeiro gasto que não volta: nada é gravado antes dos dois portões.
 
-### 1. História (detalhes em `references/historia.md`)
+Rodando sozinho numa sessão, as etapas 5 e 6 vão para um subagente novo, que recebe só a fala, os títulos e `references/portao.md`.
 
-- **Fato quente com data no quadro 0.** É o acontecimento mais recente e concreto da franquia: anúncio, estreia, recorde, cancelamento, venda, processo. Numa franquia parada, o fato quente pode ser a própria pausa, desde que venha com data e número ("desde dezembro de 2019, nenhum filme"). Antes de escrever, confira se o fato ainda vale hoje.
-- **Anomalia em uma frase.** Dê nota de 0 a 1 a cada candidata em quatro critérios e escolha a maior soma:
-  - **colisão**: dois fatos verdadeiros que parecem não caber juntos;
-  - **leigo**: quem não é fã entende em uma frase;
-  - **imagem**: dá para mostrar com material real;
-  - **entregável**: o vídeo consegue responder com fonte. No Bond: "o código que parece lei nasceu no improviso e sobreviveu porque foi quebrado no auge".
-- **Pergunta-mestra** que só o arco inteiro responde. Separe uma resposta esperada e uma ressalva do que ainda é leitura editorial.
-- **Um mecanismo que volta.** No Bond foi o pêndulo: a série muda quando o sucesso sai do controle, não quando fracassa. Ele aparece no gancho, é nomeado no meio (uma frase de 2008 de um dos produtores) e paga o título no fecho.
-- **Gente decidindo, com algo a perder.** Um nome por fase: Lazenby larga sete filmes, Brosnan espera nove anos, Craig recusa pintar o cabelo, os Broccoli entregam o controle. Sem isso, o vídeo vira crônica de "e depois".
-- **Blocos de 1,5 a 2 minutos.** Cada um traz fatos novos e termina numa pergunta concreta, que é paga na primeira frase do bloco seguinte. Nenhum bloco fica sem fato novo, fora o fecho.
-- **Registro de promessas.** Cada promessa do título, da capa e do gancho tem bloco e minuto onde é paga. A auditoria confere todas.
+## Regras que valem para todo o vídeo
 
-### 2. Acervo
+- Nada gerado por IA que pareça cena, personagem, capa ou logo.
+- Mapa sempre a partir de dados geográficos reais (GeoJSON).
+- Sem travessão, meia-risca nem reticências na fala e na tela.
+- A fala não cita a Wikipedia. A fonte vai na tela e na descrição; a pessoa que disse vira sujeito da frase.
+- Citação em língua estrangeira vai traduzida.
+- O tema musical da franquia só toca nos respiros, sem voz por cima.
+
+## Etapas 0 a 2: tema, pesquisa, tese e pacote
+
+Detalhes em `references/tese-e-pacote.md` e em `references/historia.md`, seções 2 e 3.
+
+- **Tema com notícia datada**, que um espectador de fora reconheça. Sem notícia, o tema espera. Confira antes quem é o público real do canal (idade e dispositivo).
+- **Pesquisa sem pauta de capítulos.** Além da tabela de fatos, duas listas: decisões (pessoa, data, o que estava em jogo, o que ela disse) e anomalias (o que contraria a expectativa). A abertura e a tese saem das anomalias; os pagamentos da tese saem das decisões.
+- **Tese em uma frase, que fica falsa se o nome da franquia for trocado.** No Bond: "Bond quase nunca muda no fracasso. Muda quando o sucesso sai do controle." No lugar dela pode entrar uma régua contável ("sete apostas").
+- **Pergunta em dois tempos**: a do título e a que continua aberta depois que a primeira é respondida.
+- **Três títulos e duas capas na mesma página**, antes do texto. O título é verdadeiro no dia da publicação e a pergunta dele tem resposta com fato no dossiê.
+- **Capa em que a imagem é a prova**: uma cena-assinatura que o público já viu muitas vezes, com um texto de 2 a 4 palavras que a desmente ("NEM ERA O CONNERY" sobre o cano da arma). É hipótese de um caso; o método e os testes estão em `references/tese-e-pacote.md`, seção 4.
+
+## Etapas 3 e 4: mapa, escrita e checagem
+
+Detalhes em `references/historia.md`, seções 4 a 10.
+
+- **Primeiro bloco**: um fato concreto que contraria a expectativa, uma pergunta só, provas dessa pergunta nas três primeiras frases e a tese antes de 1:00. Sem duração fixa: termina quando pergunta, prova e tese foram ditas. Três ou quatro frentes no primeiro bloco custaram de 13 a 17 pontos de retenção entre 0:30 e 1:00.
+- **Miolo**: a tese é paga ao menos duas vezes entre 30% e 70%, cada vez com a fala ou a decisão de quem estava lá. Há uma pergunta aberta em cada terço.
+- **Cada bloco entra por um de dois motivos**: prova a tese ou move a pergunta aberta. O resto vai para a tela ou fica no dossiê.
+- **Gente decidindo, com algo a perder.** Um nome por fase, diante de uma escolha. Blocos ligados por "só que" e "por isso"; se a ligação for "e depois", falta uma decisão.
+- **Ponte com objeto**: uma pergunta respondida no começo do bloco seguinte, ou uma consequência.
+- **Fecho**: responde o título com fato, depois a opinião marcada, depois a pergunta ao espectador. Pedido de inscrição por último.
+- **Um autor, uma passada.** Sem variantes de abertura sobre corpo travado.
+- **A checagem devolve veredito** (certo, errado, sem fonte, com o fato correto e a fonte). Quem reescreve é o autor. Frase de checagem colada na fala soa depoimento.
+- Não encurte frase, não corte número e não encurte o gancho para "dar ritmo": nenhum dos três mostrou efeito.
+
+## Etapas 5 e 6: os dois portões, antes da voz
+
+Detalhes em `references/portao.md`. Medidas em `scripts/fala.py`.
+
+| Portão narrativo | Reprova quando |
+|---|---|
+| G1 Chave de leitura antes de 1:00 | Não há frase, ou ela serve para qualquer franquia |
+| G2 A chave volta no miolo | Menos de duas voltas entre 30% e 70% com fato novo |
+| G3 Pergunta aberta em cada terço | Algum terço sem pergunta citável |
+| G4 Primeiro bloco em uma linha | O bloco abre uma segunda frente, sem ligação com a primeira |
+
+| Portão de pacote, por título | Reprova quando |
+|---|---|
+| K1 Verdadeiro no dia | Afirma o que não ocorreu ou o que o vídeo não traz |
+| K2 Pergunta dita no primeiro bloco | A pergunta falada é outra |
+| K3 Respondida com fato | Resposta genérica ou ausente |
+| K4 Existia antes da escrita | Título criado depois do texto |
+| K5 Quem não é fã entende | Nome secundário, sigla, jargão |
+
+O leitor cita a frase e a posição em % das palavras, não dá nota e não reescreve. Duas voltas; a segunda reprovação pelo mesmo critério devolve o trabalho à página de tese.
+
+```
+python3 scripts/fala.py roteiro.md --chave "sai do controle|precisava mudar"
+python3 scripts/fala.py roteiro.md --so-fala > fala.txt
+```
+
+## Etapa 8: acervo
 
 - Para cada bloco, a peça real que mostra o que a fala diz. O Bond usou 107 cenas de foto ou still e 61 de trecho de filme ou trailer.
-- O tamanho da fonte decide como ela entra:
-  - trecho com 720p ou mais pode ocupar a tela cheia;
-  - abaixo de 720p, entra numa janela nítida sobre a própria imagem borrada.
+- O tamanho da fonte decide como ela entra: trecho com 720p ou mais pode ocupar a tela cheia; abaixo disso, entra numa janela nítida sobre a própria imagem borrada.
 - Trecho com fala vai em velocidade real, com contexto antes e depois. B-roll de trailer pode ir em câmera lenta.
-- Como juntar tudo, com registro de licença e crédito de cada peça, está em `references/acervo.md`. Fotos livres: `scripts/commons.py`. Trailers de canal oficial, com trava de `channel_id`: `scripts/oficiais.py`. Cortes de plano limpo, sem tarja, e stills: `scripts/cortes.py`.
+- Como juntar tudo, com licença e crédito de cada peça, está em `references/acervo.md`. Fotos livres: `scripts/commons.py`. Trailers de canal oficial, com trava de `channel_id`: `scripts/oficiais.py`. Cortes de plano limpo e stills: `scripts/cortes.py`.
 
-### 3. Encenação presa à voz
+## Etapa 9: encenação presa à voz
 
-- Cada cena começa numa frase ou numa palavra da narração gravada, com tempos por palavra (`scripts/voz_tempos.py`, Whisper com tempo por palavra, alinhado ao texto da voz). Ela entra 0,3 s antes da palavra, e a primeira cena começa no quadro 0.
-- A deixa é a palavra como está escrita no texto da voz. Se a narração tem "64", a deixa é `'64'`. Se tem "seis", a deixa é `'seis'`. Número por extenso: use a primeira palavra dele. O motor aceita o começo da palavra e avisa quando não acha.
+- Cada cena começa numa frase ou numa palavra da narração gravada, com tempos por palavra (`scripts/voz_tempos.py`). Ela entra 0,3 s antes da palavra, e a primeira cena começa no quadro 0.
+- A deixa é a palavra como está escrita no texto da voz. Se a narração tem "64", a deixa é `'64'`. Se tem "seis", a deixa é `'seis'`. O motor aceita o começo da palavra e avisa quando não acha.
 - Num motor desse tipo, a encenação fica escrita assim:
 
 ```js
@@ -64,15 +115,13 @@ V(4, 'abertura', 'id', [P('_20 MINUTOS', T(4, 'vinte')), A('E ETIQUETAS DE PREÇ
 C(6, 'musico', 'me', [N([0, 6, 0], T(6, 'seis'), { pre: '£ ', uni: 'E UM MAÇO DE CIGARROS' })], { lado: 'd', fundo: 'estudio', nome: 'GUITARRISTA, EM 1989' });
 ```
 
-  O primeiro argumento é o índice da frase em que a cena começa. Depois vêm a mídia, a posição do texto, os itens de texto com a deixa de cada um (`T(frase, 'palavra')`), e as opções: transição (`tr`), foco da imagem, ano da régua, `faixa` do trecho (de 0 a 1), lado do painel, fundo borrado de outra imagem e `nome` (legenda da pessoa). A arquitetura completa está em `references/motor.md`.
-- Cada número, nome ou rótulo entra na deixa exata da palavra.
-- Cena com menos de 0,8 s é erro.
-- Uma tela é uma ideia: no máximo 1 palavra-chave ou número grande e 1 linha de apoio. A tela não repete a frase narrada. Ela mostra o fato que a frase carrega.
-- Ritmo do Bond: 211 cenas em 24 minutos, cerca de 7 s por cena. Não existe meta de cortes por minuto. A cena dura o que a frase ou a ação do filme pede.
+  O primeiro argumento é o índice da frase em que a cena começa. Depois vêm a mídia, a posição do texto, os itens de texto com a deixa de cada um (`T(frase, 'palavra')`) e as opções. A arquitetura completa está em `references/motor.md`.
+- Cada número, nome ou rótulo entra na deixa exata da palavra. Cena com menos de 0,8 s é erro.
+- Uma tela é uma ideia: no máximo 1 palavra-chave ou número grande e 1 linha de apoio. A tela mostra o fato que a frase carrega, sem repetir a frase.
+- Ritmo do Bond: 211 cenas em 24 minutos, cerca de 7 s por cena. Não existe meta de cortes por minuto.
+- **O quadro 0 mostra o fato da abertura, e a tela da tese fica legível em TV.** As primeiras provas são as telas mais importantes do vídeo.
 
-### 4. Tela (detalhes em `references/tela.md`)
-
-O que tirou o vídeo da cara de slide:
+## Etapa 10: tela (detalhes em `references/tela.md`)
 
 | Slide | Dossier |
 |---|---|
@@ -89,32 +138,48 @@ O que tirou o vídeo da cara de slide:
 
 Fora disso, uma moldura fixa em todas as telas: código do episódio, capítulo no topo, crédito da imagem na barra e uma régua de anos no canto que anda até a época de cada cena.
 
-### 5. Som (detalhes em `references/som.md`)
+## Etapa 11: som (detalhes em `references/som.md`)
 
 - **Respiros.** 8 pontos, 59 s no total: a narração para e o áudio original do filme entra. Sempre em fim de frase. Escolha os momentos que o fã reconhece de ouvido.
-- **Cama.** Original, sintetizada, sem a melodia do tema. Fica 24 dB abaixo da voz quando há fala e 17 dB abaixo nos respiros. O gerador está em `scripts/cama.py`.
-- **Efeitos.** Só papel, tique, risco e carimbo, 15 dB abaixo da voz. Os efeitos de "uau" (whoosh, susto, cofre) saíram depois da primeira revisão: soavam baratos.
+- **Cama.** Original, sintetizada, sem a melodia do tema. Fica 24 dB abaixo da voz quando há fala e 17 dB abaixo nos respiros (`scripts/cama.py`).
+- **Efeitos.** Só papel, tique, risco e carimbo, 15 dB abaixo da voz.
 - **Master.** Por volta de -15 LUFS, pico em -2 dBTP, medido no arquivo final já comprimido.
 - **Fala estrangeira.** Legenda traduzida queimada.
 
-### 6. Conferência antes de mostrar
+## Etapa 12: conferência antes de mostrar
 
 - Âncoras: toda palavra usada como deixa existe na voz (`scripts/voz_tempos.py voz.wav --usa voz.json --deixas cenas.js`).
 - Folha de contato com 1 quadro a cada 30 s. Olhe tudo antes de dizer que está pronto.
-- Para aprovação, mostre 4 telas 1920x1080 ou uma prévia em 540p da abertura. Quem aprova costuma ver no celular.
-- Final: `scripts/confere.py final.mp4 --abertura 30` roda `freezedetect`, `mpdecimate` e loudness (-15 LUFS, pico até -2 dBTP) e faz a folha geral e a da abertura, 2 quadros por segundo. Os primeiros 30 s são conferidos quadro a quadro.
-- Os 0 a 30 s são portão: o gancho é aprovado antes de pagar a voz.
+- Para aprovação, mostre 4 telas 1920x1080 ou uma prévia em 540p da abertura. Confira também à distância de TV, se for onde o público assiste.
+- Final: `scripts/confere.py final.mp4 --abertura 30` roda `freezedetect`, `mpdecimate` e loudness e faz a folha geral e a da abertura, 2 quadros por segundo. Os primeiros 30 s são conferidos quadro a quadro.
+
+## Etapas 13 e 14: publicação e leituras
+
+Detalhes em `references/leituras.md`.
+
+- Publique com o teste A/B ligado, uma variável por rodada, e com a previsão escrita: CTR de 24 h, retenção em 0:30 e 1:00.
+- O CTR do primeiro dia é o primeiro sinal. A duração média do primeiro dia não diz nada.
+- Leia a curva bloco a bloco em 7 dias e marque onde a tese foi dita e paga.
+- Uma observação de um vídeo vira hipótese com data de revisão. Só vira regra depois de quatro confirmações em cinco vídeos.
 
 ## O que o Bond ensinou depois de ir ao ar
 
-- **A maior queda de retenção veio nos primeiros 14 s.** O primeiro bloco durou 79 s e a medição do texto já avisava "hook longo demais". Próximo vídeo: o fato quente e a imagem forte no quadro 0, e o gancho na janela de 80 a 95 s.
+- **Ele ganhou no clique.** 5,9% no primeiro dia, com uma notícia de dez dias no título. A retenção é mediana.
+- **A curva só sobe onde a tese é paga**: dois blocos, os dois com a fala de um produtor confirmando a ideia.
+- **A maior queda veio nos primeiros 14 s**, numa primeira frase de 39 palavras. O conserto é abrir pela frase mais curta que carregue o fato. Encurtar o bloco não resolve: os dois melhores inícios do canal têm os primeiros blocos mais longos.
 - **Cada virada de capítulo custa alguns pontos.** Abra cada capítulo com imagem forte e a pergunta já na primeira frase.
-- **O fim sobe.** A promessa do gancho, paga perto do fim, segurou quem chegou lá.
+- **O fim sobe.** A notícia do gancho, paga no último bloco, segurou quem chegou lá.
+- **Os blocos de catálogo do meio ficaram abaixo da tendência.** É o que não se copia dele.
 
 ## Erros que já custaram
 
+- Escrever sem tese aprovada, ou guardar a tese para o fecho.
+- Criar ou trocar o título depois do texto.
+- Gravar a voz antes da revisão de história: o corpo trava e só sobra mexer no gancho.
+- Deixar a checagem reescrever a fala.
+- Autor e revisor com o mesmo manual; revisão que dá nota em vez de citar frase.
+- Regra nova a cada vídeo, sem medida.
 - Câmera com tremor e chicote em série cansou: veio a regra da câmera calma.
 - Efeitos de "uau" em toda transição soaram baratos: ficaram só os de papel.
 - Take curto esticado travou a imagem: trecho com fala vai em velocidade real, e se a cena for maior que o take, entra mais filme.
-- Hook com metalinguagem ("neste capítulo") ou longo demais: perde gente nos primeiros segundos.
-- Fonte não lida tratada como verificada: a auditoria bloqueou. Fala polêmica de pessoa viva precisa de linha na tabela, com a fonte primária.
+- Fonte não lida tratada como verificada. Fala polêmica de pessoa viva precisa de linha na tabela, com a fonte primária.

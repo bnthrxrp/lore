@@ -7,7 +7,7 @@
 
 <p align="center">
   <b>Documentário longo que parece cinema, não slide.</b><br>
-  O método de um documentário de 24 minutos sobre a franquia 007, em seis etapas.<br>
+  O método de um documentário de 24 minutos sobre a franquia 007, do tema à leitura dos números.<br>
   Skill para o Claude Code, para vídeos narrados sem rosto sobre filmes, séries e games.
 </p>
 
@@ -24,14 +24,15 @@
 
 **Lore** é tudo o que uma franquia acumulou: os bastidores, as brigas, os fracassos, o que mudou de um filme para o outro. Esta skill ensina o Claude Code a contar isso em vídeo longo, narrado e sem rosto, de 10 minutos para cima, com a tela trabalhando como cinema e a história andando por perguntas.
 
-O método saiu de um documentário de 24 minutos sobre a franquia James Bond: 211 cenas, 16 blocos e 49 clipes oficiais. Ele está dividido em seis etapas: história, arquivo, encenação travada na voz, tela, som e checagem final.
+O método saiu de um documentário de 24 minutos sobre a franquia James Bond: 211 cenas, 16 blocos e 49 clipes oficiais. Depois ele foi comparado com outros sete documentários do mesmo canal, para separar o que fez aquele vídeo escalar do que era só hábito. O resultado é uma ordem de trabalho: tema, pesquisa, tese e pacote, escrita, dois portões antes da voz, arquivo, encenação travada na voz, tela, som, checagem final e leituras.
 
 *English summary at the end.*
 
-## Duas ideias
+## Três ideias
 
-1. **A história anda por perguntas.** Uma anomalia abre o vídeo, cada bloco paga uma pergunta e abre a próxima, e toda promessa feita no título, na thumbnail e no gancho tem um bloco que a paga.
-2. **A tela é cinema.** Imagem real domina, 2 ou 3 camadas estão sempre em movimento, uma ideia por tela e um tom de cor por bloco.
+1. **O pacote vem antes do roteiro.** Tema com notícia datada, três títulos e duas capas fechados na mesma página da tese, antes de qualquer linha de narração.
+2. **O roteiro tem uma tese, e a tese é paga.** Uma frase dita antes de 1:00, que ficaria falsa com outra franquia, e que volta no miolo com a fala de quem decidiu. Quem confere é um leitor que não escreveu o texto, citando frases, antes da voz.
+3. **A tela é cinema.** Imagem real domina, 2 ou 3 camadas estão sempre em movimento, uma ideia por tela e um tom de cor por bloco.
 
 | Cara de slide | Lore |
 |---|---|
@@ -46,14 +47,18 @@ O método saiu de um documentário de 24 minutos sobre a franquia James Bond: 21
 
 ```
 skills/dossier/
-├── SKILL.md              o método: 6 etapas, lições depois do lançamento, erros que custaram caro
+├── SKILL.md              o método: a ordem do trabalho, lições depois do lançamento, erros que custaram caro
 ├── references/
-│   ├── historia.md       anomalia, pergunta-mestra, mecanismo recorrente, corrente de blocos, registro de promessas
+│   ├── historia.md       pesquisa por decisões, tese, primeiro bloco, mapa, miolo, fecho, fala e checagem
+│   ├── tese-e-pacote.md  a página aprovada antes do texto: tema, tese, títulos e o método de capa
+│   ├── portao.md         leitura fria antes da voz: 4 critérios de história, 5 de pacote, avisos e entrega
+│   ├── leituras.md       previsão antes de publicar, leituras de 24 h a 14 d e como uma regra nova entra
 │   ├── tela.md           moldes de cena, preenchimentos, véu, tipografia cinética, tom por bloco, câmera, quadro fixo
 │   ├── som.md            respiros com áudio original, cama musical, efeitos, mixagem e master
 │   ├── motor.md          arquitetura de um motor em canvas em que cada quadro é função de t
 │   └── acervo.md         como o material real foi juntado: fotos livres, trailers oficiais, cortes limpos, procedência
 └── scripts/
+    ├── fala.py           mede a narração antes da voz: posição em % das palavras, onde a tese volta, avisos
     ├── commons.py        fotos de licença livre do Wikimedia Commons, com licença, autor, sha1 e crédito de tela
     ├── oficiais.py       trailers só de canal oficial do YouTube (lista de channel_id), com registro de origem
     ├── cortes.py         planos limpos cortados no corte real, sem tarja preta, stills e folhas de contato
@@ -86,6 +91,10 @@ O `tesseract` é opcional (lê texto no quadro com `cortes.py --ocr`). Todo scri
 ```bash
 S=skills/dossier/scripts
 export DOSSIER_CONTATO="https://url-do-seu-projeto"   # User-Agent honesto; o Commons responde 429 a cliente genérico
+
+# 0. Antes da voz: medidas do texto para o portão, e só a fala para o leitor frio
+python3 $S/fala.py roteiro.md --chave "termo da tese|outro termo"
+python3 $S/fala.py roteiro.md --so-fala > fala.txt
 
 # 1. Fotos livres: uma linha "chave,consulta" por foto
 python3 $S/commons.py alvos.csv --dir fontes/commons
@@ -143,6 +152,6 @@ Lore é a palavra que fã usa para o universo inteiro de uma franquia, contado e
 
 ## English summary
 
-**Lore. Long-form documentaries that play like cinema, not slides.** A Claude Code skill for narrated, faceless YouTube videos of 10+ minutes about film, TV and game franchises. It packs the method behind a 24-minute James Bond franchise documentary (211 scenes, 16 blocks, 49 official clips) into six stages: story, archive, voice-locked staging, screen, sound and final check. The story moves by questions (every block pays one and opens the next); the screen behaves like cinema (real footage, 2–3 moving layers, one tone per block). It ships the archive method and end-to-end scripts: free-licensed photos from Wikimedia Commons with provenance (`commons.py`), trailers from official channels only, gated by a channel_id allowlist (`oficiais.py`), clean shots cut at real shot boundaries with letterbox removed (`cortes.py`), Whisper word timestamps aligned to the script (`voz_tempos.py`), a final check for frozen frames, repeated frames and loudness (`confere.py`), and `cama.py`, an original suspense music bed (A minor, 92 bpm) that can duck itself under a narration track. Requirements: Python 3.10+, ffmpeg, yt-dlp, Node, numpy, Pillow, scipy and mlx-whisper or faster-whisper.
+**Lore. Long-form documentaries that play like cinema, not slides.** A Claude Code skill for narrated, faceless YouTube videos of 10+ minutes about film, TV and game franchises. It packs the method behind a 24-minute James Bond franchise documentary (211 scenes, 16 blocks, 49 official clips) into a working order: topic, research, thesis and packaging, writing, two gates before the voice is recorded, archive, voice-locked staging, screen, sound, final check and post-launch readings. Title and thumbnail are settled on the same page as the thesis, before any narration is written; the script states a franchise-specific thesis within the first minute and pays it off in the middle with the words of whoever made the decision; a cold reader checks this by quoting sentences, not by scoring (`fala.py` measures the text for that review); the screen behaves like cinema (real footage, 2–3 moving layers, one tone per block). It ships the archive method and end-to-end scripts: free-licensed photos from Wikimedia Commons with provenance (`commons.py`), trailers from official channels only, gated by a channel_id allowlist (`oficiais.py`), clean shots cut at real shot boundaries with letterbox removed (`cortes.py`), Whisper word timestamps aligned to the script (`voz_tempos.py`), a final check for frozen frames, repeated frames and loudness (`confere.py`), and `cama.py`, an original suspense music bed (A minor, 92 bpm) that can duck itself under a narration track. Requirements: Python 3.10+, ffmpeg, yt-dlp, Node, numpy, Pillow, scipy and mlx-whisper or faster-whisper.
 
 Install with `git clone https://github.com/bnthrxrp/lore.git` and `cp -r lore/skills/dossier ~/.claude/skills/`. The skill keeps its internal name `dossier`. It is written in Brazilian Portuguese. Bond is a case study only; no franchise footage, logos or music are included. MIT licensed.

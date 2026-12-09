@@ -50,7 +50,9 @@ T(frase, 'palavra')   // deixa: o instante exato em que a palavra é dita
 
 | Arquivo | O que guarda |
 |---|---|
-| roteiro e dossiê | texto da voz, tabela de fatos, registro de promessas |
+| tese e pacote | a página aprovada antes do texto: tese, provas, títulos e capas |
+| roteiro e dossiê | texto da voz, tabela de fatos, lista de decisões, relatório do portão |
+| leituras | previsão escrita antes de publicar e as leituras de 24 h, 72 h, 7 d e 14 d |
 | voz | áudio da narração com respiros, mais frases e palavras com tempos |
 | cenas | a encenação na linguagem acima, uma linha por cena |
 | acervo | fotos, stills e trechos oficiais organizados por bloco, com crédito |
